@@ -1,18 +1,22 @@
-#!/usr/bin/env python3
-"""Exercise 00 - Garden operations exceptions."""
+def input_temperature(temp_str: str) -> int | None:
+    temp = int(temp_str)
+    return temp
 
 
-def garden_operations(error_type: str) -> None:
-    """Trigger different exceptions based on input."""
-    if error_type == "ValueError":
-        int("abc")
-    elif error_type == "ZeroDivisionError":
-        _ = 1 / 0
-    elif error_type == "IndexError":
-        lst = [1, 2, 3]
-        _ = lst[5]
-    elif error_type == "KeyError":
-        dct = {"a": 1}
-        _ = dct["b"]
-    else:
-        raise ValueError("Unknown error type")
+def test_temperature() -> None:
+    print("=== Garden Temperature Checker===\n")
+    test_values = ["25", "abc"]
+    for value in test_values:
+        try:
+            print(f"Input data is '{value}'")
+            result = input_temperature(value)
+            if result is not None:
+                print(f"Temperature is now {result}°C\n")
+        except ValueError as e:
+            print(f"Caught input_temperature error: {e}\n")
+
+    print("All tests completed - program didn't crash!")
+
+
+if __name__ == "__main__":
+    test_temperature()
